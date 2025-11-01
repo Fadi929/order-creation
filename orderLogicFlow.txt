@@ -1,0 +1,12 @@
+ORDER CREATION LOGIC FLOW
+
+1️⃣ Receive POST /orders request.
+2️⃣ Validate input:
+   - customerName is required.
+   - orderItems array is not empty.
+   - Each item has productId, quantity > 0, price > 0.
+3️⃣ Calculate total = sum of quantity × price.
+4️⃣ Compare total with totalAmount.
+5️⃣ If mismatch → return 400 error.
+6️⃣ If valid → save order to DB (conceptually).
+7️⃣ Respond with 201 Created message.

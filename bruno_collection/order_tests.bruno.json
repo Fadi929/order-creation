@@ -1,0 +1,69 @@
+{
+  "name": "Order Creation Tests",
+  "type": "collection",
+  "requests": [
+    {
+      "name": "POST /orders - Valid Input",
+      "method": "POST",
+      "url": "http://localhost:3000/orders",
+      "body": {
+        "customerName": "Anjali",
+        "orderItems": [
+          { "productId": "p101", "quantity": 2, "price": 500 },
+          { "productId": "p202", "quantity": 1, "price": 1000 }
+        ],
+        "totalAmount": 2000
+      },
+      "expectedResponse": {
+        "status": 201,
+        "message": "Order created successfully"
+      },
+      "docs": "✅ Valid order — should return success"
+    },
+    {
+      "name": "POST /orders - Missing Customer Name",
+      "body": {
+        "orderItems": [
+          { "productId": "p101", "quantity": 2, "price": 500 }
+        ],
+        "totalAmount": 1000
+      },
+      "expectedResponse": {
+        "status": 400,
+        "message": "Customer name is required"
+      },
+      "docs": "❌ Tests missing customer name validation"
+    },
+    {
+      "name": "POST /orders - Negative Quantity",
+      "body": {
+        "customerName": "John",
+        "orderItems": [
+          { "productId": "p101", "quantity": -1, "price": 500 }
+        ],
+        "totalAmount": -500
+      },
+      "expectedResponse": {
+        "status": 400,
+        "message": "Quantity must be at least 1"
+      },
+      "docs": "❌ Tests invalid quantity validation"
+    },
+    {
+      "name": "POST /orders - Mismatched Total",
+      "body": {
+        "customerName": "Riya",
+        "orderItems": [
+          { "productId": "p101", "quantity": 1, "price": 500 },
+          { "productId": "p202", "quantity": 1, "price": 1000 }
+        ],
+        "totalAmount": 1200
+      },
+      "expectedResponse": {
+        "status": 400,
+        "message": "Total amount does not match sum of items"
+      },
+      "docs": "❌ Tests total mismatch validation"
+    }
+  ]
+}
